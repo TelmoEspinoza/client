@@ -1,1 +1,260 @@
 /* You can add global styles to this file, and also import other style files */
+/* ------------------------------------------------------------
+   Main page wrapper
+   - Provides consistent font and spacing across the page
+   ------------------------------------------------------------ */
+.page {
+  font-family: Arial, sans-serif; /* Simple, readable font for beginners */
+  padding: 16px;                  /* Space around the whole content */
+}
+
+/* ------------------------------------------------------------
+   Card Layout (Order summary box)
+   Real-time purpose:
+   - Shows order details inside a bordered, rounded "card"
+   - This is the main UI block that we visually highlight later
+   - Used to visually group related information.
+   ------------------------------------------------------------ */
+.card {
+  border: 1px solid #d0d0d0; /* Light border to separate card from background */
+  border-radius: 10px;         /* Rounded corners for modern UI look */
+  padding: 14px;               /* Inner spacing so text doesn't touch the border */
+  max-width: 650px;            /* Keeps content readable (not full-width on large screens) */
+  margin-top: 12px;            /* Gap between heading and card */
+}
+
+/* ------------------------------------------------------------
+   Priority border
+   Real-time purpose:
+   - Applied only when an order is marked as high priority.
+   - Angular adds this class conditionally using Class Binding.
+     [class.priority-border]="isHighPriorityOrder"
+   ------------------------------------------------------------ */
+.priority-border {
+  border: 2px solid #d10000; /* Strong red border to grab attention */
+}
+
+/* ------------------------------------------------------------
+   Card title
+   - Used for product or section headings inside the card.
+   ------------------------------------------------------------ */
+.title {
+  margin-top: 0;         /* Avoids extra space above the title */
+  margin-bottom: 10px;   /* Adds space below title before other details */
+}
+
+/* ----------------------------------------------------
+   Badge Base Class
+   Common styling for all status badges.
+   Specific colors are applied using additional classes
+   like .paid, .pending, .premium, etc.
+----------------------------------------------------- */
+.badge {
+  display: inline-block;          /* Makes span behave like a badge */
+  padding: 4px 10px;              /* Inner spacing for readability */
+  border-radius: 999px;           /* Fully rounded pill shape */
+  font-size: 13px;                /* Smaller text for badge look */
+  margin-left: 6px;               /* Space from label text */
+}
+
+/* ----------------------------------------------------
+   Payment Status Styles
+   These classes visually represent payment state.
+   Angular toggles these classes dynamically.
+    [class.paid]="isPaymentDone"
+    [class.pending]="!isPaymentDone"
+----------------------------------------------------- */
+
+/* Applied when payment is completed successfully */
+.paid {
+  background: #1c7c1c; /* Green background indicates success */
+  color: white;        /* White text for readability */
+}
+
+/* Applied when payment is still pending */
+.pending {
+  background: #ffcc00; /* Yellow indicates warning/pending state */
+  color: #222;         /* Dark text improves contrast on yellow */
+}
+
+/* ------------------------------------------------------------
+   Membership Status Styles
+   Used to visually differentiate customer types.
+     [class.premium]="isPremiumCustomer"
+     [class.regular]="!isPremiumCustomer"
+   ------------------------------------------------------------ */
+
+/* Applied to premium customers */
+.premium {
+  background: #0057d8; /* Blue often represents premium / special access */
+  color: white;        /* White text for contrast */
+}
+
+/* Applied to regular customers */
+.regular {
+  background: #6c757d; /* Gray indicates normal/regular category */
+  color: white;        /* White text for readability */
+}
+
+/* ------------------------------------------------------------
+   Low stock highlight
+   Highlights the stock number when inventory is low 
+   ------------------------------------------------------------ */
+.low-stock {
+  color: #d10000;      /* Red indicates urgency/attention */
+  font-weight: bold;     /* Bold makes the stock number noticeable */
+}
+
+/* ------------------------------------------------------------
+   Low stock warning label
+   Warning label shown next to low stock value 
+   ------------------------------------------------------------ */
+.stock-warning {
+  margin-left: 10px;      /* Adds spacing between stock number and warning label */
+  color: #d10000;      /* Red warning text */
+  font-weight: bold;     /* Bold for emphasis */
+}
+
+/* ------------------------------------------------------------
+   Hidden class
+   Used to hide elements using Class Binding
+   This avoids ngIf and keeps the element in the DOM
+   ------------------------------------------------------------ */
+.hidden {
+  display: none; /* Completely hides the element from the page layout */
+}
+
+/* ------------------------------------------------------------
+   Note message spacing
+   Standard note text below order details
+   ------------------------------------------------------------ */
+.note {
+  margin-top: 10px; /* Space between content and the note message */
+}
+
+/* ------------------------------------------------------------
+   Muted note styling
+   Applied when payment is pending to de-emphasize text
+   ------------------------------------------------------------ */
+.muted-note {
+  color: #777;        /* Gray text indicates “inactive/informational” message */
+  font-style: italic;   /* Italic makes it look like a note */
+}
+
+/* ------------------------------------------------------------
+Helper / Tip Text
+   Used to guide users or students during demos.
+   ------------------------------------------------------------ */
+.tip {
+  margin-top: 14px;    /* Space above the tip */
+  color: #666;       /* Muted gray color to avoid dominating the UI */
+  font-size: 13px;     /* Slightly smaller font for helper text */
+}
+/* ============================================================
+   DELIVERY PROGRESS BAR (Fixed structure + Dynamic fill)
+   ------------------------------------------------------------
+   Purpose:
+   - Track (.progress-track) is fixed UI structure.
+   - Fill (.progress-fill) has fixed color + height.
+   - Only the fill WIDTH is dynamic, controlled in HTML using style binding:
+       [style.width.%]="getProgressWidth()"
+   ============================================================ */
+/* Progress bar outer container (represents 100% width track) */
+.progress-track {
+  height: 12px;          /* Bar height */
+  border: 1px solid #ccc;/* Light border to show track */
+  border-radius: 10px;   /* Rounded corners */
+  overflow: hidden;      /* Keeps fill inside rounded corners */
+  width: 100%;           /* Track always spans full available width */
+}
+/* Progress bar inner fill (represents completed percentage) */
+.progress-fill {
+  display: block;  
+  height: 100%;               /* Fill matches track height */
+  background-color: #0d47a1;  /* Blue fill color */
+}
+/* ============================================================
+   INVOICE LINK STATES (Enabled vs Disabled)
+   ------------------------------------------------------------
+   Purpose:
+   - Visually + functionally disable invoice link until payment is done.
+   - Angular toggles these classes:
+       [class.invoice-enabled]="isPaymentDone"
+       [class.invoice-disabled]="!isPaymentDone"
+   ============================================================ */
+/* Disabled look + behavior */
+.invoice-disabled {
+  pointer-events: none;  /* Prevents clicking (functional disable) */
+  opacity: 0.5;          /* Faded appearance (visual disable) */
+  text-decoration: none; /* Optional: reduce "clickable" look */
+  color: #0d47a1;        /* Keep consistent brand color */
+}
+/* Enabled link behavior */
+.invoice-enabled {
+  pointer-events: auto;  /* Allows clicking */
+  opacity: 1;            /* Normal visibility */
+  color: #0d47a1;
+}
+/* ============================================================
+   TIP TEXT + DIVIDER SPACING
+   ------------------------------------------------------------
+   Purpose:
+   - Keep consistent styling for helper text and separators.
+   - Avoid repeating inline spacing styles throughout templates.
+   ============================================================ */
+/* Tip paragraph shown under the card */
+.tip {
+  margin-top: 14px;  /* Space above the tip */
+  color: #666;       /* Muted gray to keep it subtle */
+  font-size: 13px;   /* Smaller helper text */
+}
+/* Consistent spacing around <hr> elements */
+.hr-gap {
+  margin: 12px 0;    /* Vertical spacing above and below divider */
+}
+/* ------------------------------------------------------------
+   Button styling (small cleanup)
+   Purpose:
+   - Adds consistent padding so buttons look clickable and neat
+   - cursor:pointer gives hand icon (UX improvement)
+   ------------------------------------------------------------ */
+button {
+  padding: 6px 10px; /* Makes button size comfortable to click */
+  cursor: pointer;   /* Hand cursor indicates clickable action */
+}
+/* ------------------------------------------------------------
+   Input and dropdown styling
+   Purpose:
+   - Adds padding so input/select fields look clean and readable
+   ------------------------------------------------------------ */
+input,
+select {
+  padding: 6px; /* Comfortable spacing inside form controls */
+}
+/* ------------------------------------------------------------
+   Progress bar container
+   Purpose:
+   - Creates the outer progress bar "track"
+   - overflow:hidden ensures inner fill stays inside rounded corners
+   ------------------------------------------------------------ */
+.progress-box {
+  border: 1px solid #ccc;   /* Outer boundary of progress track */
+  border-radius: 8px;         /* Rounded corners for modern bar */
+  height: 14px;               /* Bar height */
+  width: 260px;               /* Fixed width for demo */
+  overflow: hidden;           /* Keeps fill clipped inside rounded border */
+  display: inline-block;      /* Allows bar to sit next to text */
+  vertical-align: middle;     /* Aligns bar properly with label text */
+  margin-left: 8px;           /* Space after the "35%" text */
+}
+
+/* ------------------------------------------------------------
+   UI message (feedback area)
+   Purpose:
+   - Shows success/errors after events like click/apply coupon/payment
+   - Bold makes the message clearly visible to the user
+   ------------------------------------------------------------ */
+.message {
+  margin-top: 12px;   /* Space before message area */
+  font-weight: bold;  /* Emphasizes the feedback message */
+}

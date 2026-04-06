@@ -1,0 +1,82 @@
+<div class="page">
+  <h2>Order Summary (Class Binding Demo)</h2>
+
+  <!-- Card container: static class + conditional class -->
+  <div class="card" [class.priority-border]="isHighPriorityOrder">
+    <h3 class="title">{{ productName }}</h3>
+
+    <p><b>Customer:</b> {{ customerName }}</p>
+    <p><b>Order Id:</b> {{ orderId }}</p>
+
+    <hr />
+
+    <!-- 1) Payment badge: apply one class or another -->
+    <p>
+      <b>Payment Status:</b>
+      <span class="badge" [class.paid]="isPaymentDone" [class.pending]="!isPaymentDone">
+        {{ getPaymentLabel() }}
+      </span>
+    </p>
+
+    <!-- 2) Membership badge -->
+    <p>
+      <b>Membership:</b>
+      <span class="badge" [class.premium]="isPremiumCustomer" [class.regular]="!isPremiumCustomer">
+        {{ getMembershipLabel() }}
+      </span>
+    </p>
+
+    <!-- 3) Low stock: highlight stock number + show warning text -->
+    <p>
+      <b>Stock Left:</b>
+      <span [class.low-stock]="stockLeft <= 5">
+        {{ stockLeft }}
+      </span>
+
+      <!-- No ngIf: we control visibility using class binding -->
+      <span class="stock-warning" [class.hidden]="stockLeft > 5"> Low Stock </span>
+    </p>
+
+    <!-- 4) Note message: muted look when payment is pending -->
+    <p class="note" [class.muted-note]="!isPaymentDone">
+      Note: Invoice will be available after payment is confirmed.
+    </p>
+  <hr class="hr-gap" />
+    <!-- =====================================================
+         4) DELIVERY PROGRESS (STYLE BINDING)
+         - width.% needs a numeric value (0–100)
+         - style binding is perfect for continuous numeric UI values
+         ===================================================== -->
+    <p><b>Delivery Progress:</b></p>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="getProgressWidth()"></div>
+    </div>
+    <p style="margin-top: 6px">{{ getProgressWidth() }}% completed</p>
+    <!-- Divider -->
+  
+    <!-- =====================================================
+         5) INVOICE LINK (CLASS BINDING)
+         - invoice-enabled/invoice-disabled are state classes
+         - href is set only when payment is done
+         ===================================================== -->
+    <p>
+      <b>Invoice:</b>
+      <a
+        [href]="isPaymentDone ? invoiceUrl : null"
+        target="_blank"
+        [class.invoice-enabled]="isPaymentDone"
+        [class.invoice-disabled]="!isPaymentDone"
+        [style.opacity]="getInvoiceOpacity()"
+      >
+        Open Invoice
+      </a>
+      <span style="margin-left: 8px; color: gray"> (Enabled after payment) </span>
+    </p>
+
+    
+  </div>
+  <p class="tip">
+    Tip: Change values like <b>isPaymentDone</b> or <b>stockLeft</b> inside <code>app.ts</code>
+    and save. You will see styles update automatically.
+  </p>
+</div>
